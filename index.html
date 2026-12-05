@@ -565,15 +565,15 @@
 
                     <!-- УРОВНИ БОТОВ (КАК ЖИВЫЕ ИГРОКИ С ОЧЕРЕДЯМИ И ХЕДШОТАМИ) -->
                     <div class="bg-black/35 p-3.5 rounded-2xl border border-white/10 space-y-2.5">
-                        <div class="flex items-center justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-1">
                             <div class="text-xs font-extrabold text-slate-200 uppercase">Уровень интеллекта ботов</div>
-            <!-- ВКЛАДКА 6: GITHUB ОБЛАЧНОЕ ХРАНИЛИЩЕ (players.json + settings.json) -->
-            <div id="menuTabGithub" class="hidden flex-1 min-h-0 overflow-y-auto scroll-panel cs-glass rounded-2xl p-3.5 sm:p-5">
-                <div class="max-w-2xl mx-auto space-y-4">
-                    <div>
-                        <div class="cs-font text-lg sm:text-xl font-black text-white uppercase">GitHub Облако и Репозиторий</div>
-                        <div class="text-[11px] text-slate-300 mt-1">
-                            Баланс, аккаунты и скины сохраняются в <code class="text-emerald-300">players.json</code>, а настройки игры и прицела — в отдельном файле <code class="text-sky-300">settings.json</code> в корне вашего репозитория GitHub.
+                            <div id="botLevelDesc" class="text-[10px] font-bold text-emerald-300">Очереди 2-3 пули • 18% хедшот • Урон 19</div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                            <button onclick="setBotLevel('level1')" id="botLvlBtn_level1" class="py-2 px-2 rounded-xl text-[11px] font-bold uppercase border border-white/15 bg-white/5 text-slate-300 cursor-pointer">Ур. 1 • Новичок</button>
+                            <button onclick="setBotLevel('level2')" id="botLvlBtn_level2" class="py-2 px-2 rounded-xl text-[11px] font-bold uppercase border border-emerald-400 bg-emerald-500/20 text-emerald-200 cursor-pointer">Ур. 2 • Боец</button>
+                            <button onclick="setBotLevel('level3')" id="botLvlBtn_level3" class="py-2 px-2 rounded-xl text-[11px] font-bold uppercase border border-white/15 bg-white/5 text-slate-300 cursor-pointer">Ур. 3 • Профи</button>
+                            <button onclick="setBotLevel('level4')" id="botLvlBtn_level4" class="py-2 px-2 rounded-xl text-[11px] font-bold uppercase border border-white/15 bg-white/5 text-slate-300 cursor-pointer">Ур. 4 • Киберспорт</button>
                         </div>
                     </div>
 
@@ -654,13 +654,13 @@
                 </div>
             </div>
 
-            <!-- ВКЛАДКА 6: GITHUB ОБЛАЧНОЕ ХРАНИЛИЩЕ (data/players.json + data/settings.json) -->
+            <!-- ВКЛАДКА 6: GITHUB ОБЛАЧНОЕ ХРАНИЛИЩЕ (players.json + settings.json) -->
             <div id="menuTabGithub" class="hidden flex-1 min-h-0 overflow-y-auto scroll-panel cs-glass rounded-2xl p-3.5 sm:p-5">
                 <div class="max-w-2xl mx-auto space-y-4">
                     <div>
                         <div class="cs-font text-lg sm:text-xl font-black text-white uppercase">GitHub Облако и Репозиторий</div>
                         <div class="text-[11px] text-slate-300 mt-1">
-                            Баланс, аккаунты и скины сохраняются в <code class="text-emerald-300">data/players.json</code>, а настройки игры и прицела — в отдельном файле <code class="text-sky-300">data/settings.json</code> вашего репозитория GitHub.
+                            Баланс, аккаунты и скины сохраняются в <code class="text-emerald-300">players.json</code>, а настройки игры и прицела — в отдельном файле <code class="text-sky-300">settings.json</code> в корне вашего репозитория GitHub.
                         </div>
                     </div>
 
@@ -668,11 +668,11 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Владелец (GitHub Username)</label>
-                                <input id="ghOwnerInput" type="text" placeholder="username" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-400">
+                                <input id="ghOwnerInput" type="text" placeholder="georsan21" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-400">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Репозиторий (Repo Name)</label>
-                                <input id="ghRepoInput" type="text" placeholder="cs2-lima-game" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-400">
+                                <input id="ghRepoInput" type="text" placeholder="cs2ptpt" class="w-full bg-slate-900/90 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-400">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -864,7 +864,7 @@
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ (ЛОГИН / ПОЧТА + ПАРОЛЬ) -->
-    <div id="accountModal" class="fixed inset-0 z-50 hidden bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="accountModal" class="fixed inset-0 z-[60] hidden bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4">
         <div class="cs-glass rounded-3xl p-5 sm:p-6 max-w-sm w-full border border-white/15 shadow-2xl space-y-4">
             <div class="flex items-start justify-between gap-2">
                 <div>
@@ -1892,8 +1892,8 @@ function toggleFullscreen() {
     if (isNativeFullscreenActive() || pseudoFullscreenActive) exitFullscreenSafe();
     else { userManuallyExitedFullscreen = false; enterFullscreenSafe(); }
 }
-
-function autoTriggerFullscreen() {
+function autoTriggerFullscreen(e) {
+    if (e && e.target && (e.target.closest('input, textarea, #accountModal'))) return;
     if (!userManuallyExitedFullscreen && !isNativeFullscreenActive()) enterFullscreenSafe();
 }
 
